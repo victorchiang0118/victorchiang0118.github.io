@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Auto Works | ASE-Certified Repair, Diagnostics &amp; Ceramic Detailing</title>
+  <meta name="description" content="Digital photo inspections texted straight to your phone, OEM-grade parts, and a 3-year / 36,000-mile nationwide warranty on every repair." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --accent: #f59e0b;
+      --hero-bg: linear-gradient(135deg, #111827 0%, #1f2937 60%, #450a0a 100%);
+      --hero-ink: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top utility bar */
+    .topbar {
+      background: #0b1120;
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar strong { color: #ffffff; }
+
+    /* Navbar */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 72px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; }
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Hero stat card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+    }
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .hero-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .hero-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .quick-form { display: grid; gap: 10px; }
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    /* Sections */
+    section.block { padding: 68px 0; }
+    section.block.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { max-width: 660px; margin-bottom: 36px; }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* Services grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+    }
+    .price-tag { font-weight: 800; color: var(--primary); font-size: 15px; white-space: nowrap; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Process */
+    .step-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      opacity: 0.9;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    /* Testimonials */
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: 15px; margin-bottom: 10px; }
+    .quote { font-size: 15px; color: var(--ink); margin: 0 0 16px; }
+    .reviewer { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after { content: "+"; font-size: 20px; color: var(--primary); font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Contact Band */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .info-list { display: grid; gap: 14px; margin-top: 20px; }
+    .info-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .info-row strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+
+    /* Footer */
+    footer {
+      background: #0b1120;
+      color: #cbd5e1;
+      padding: 36px 0;
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sticky mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: #0f172a;
+      padding: 10px 14px;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .mobile-bar a { flex: 1; text-align: center; padding: 12px 10px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .mobile-bar .m-call { background: var(--primary); color: #fff; }
+    .mobile-bar .m-quote { background: #ffffff; color: #0f172a; }
+
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0; }
+      section.block { padding: 48px 0; }
+    }
+    @media (max-width: 640px) {
+      .trust-row { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .nav-actions .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Customizable Site Configuration (Edit JSON or run site_generator.py) -->
+  <script id="site-config" type="application/json">{
+  "niche": "Auto Repair & Detailing",
+  "businessName": "Precision Auto Works",
+  "shortName": "Precision Auto",
+  "tagline": "ASE-Certified Repair, Diagnostics & Ceramic Detailing",
+  "heroTitle": "Dealer-Level Diagnostics Without Dealer Prices.",
+  "heroSub": "Digital photo inspections texted straight to your phone, OEM-grade parts, and a 3-year / 36,000-mile nationwide warranty on every repair.",
+  "city": "Phoenix & Scottsdale",
+  "phone": "(555) 018-7750",
+  "email": "service@precisionauto-demo.example",
+  "hours": "Mon–Fri: 7:30 AM – 6:00 PM • Sat: 8:00 AM – 2:00 PM",
+  "yearsExp": "20+ Years",
+  "rating": "4.9",
+  "reviewCount": "520+",
+  "ctaPrimary": "Book Service Slot",
+  "ctaSecondary": "Call Service Desk",
+  "badgeText": "ASE Master Techs • 3-Yr / 36k Warranty • Digital Inspections",
+  "primaryColor": "#dc2626",
+  "accentColor": "#f59e0b"
+}</script>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Serving <strong data-field="city">Phoenix &amp; Scottsdale</strong> • <span data-field="hours">Mon–Fri: 7:30 AM – 6:00 PM • Sat: 8:00 AM – 2:00 PM</span></span>
+      <span>Call Direct: <a data-tel="phone" href="tel:5550187750"><strong data-field="phone">(555) 018-7750</strong></a></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">P</span>
+        <span data-field="businessName">Precision Auto Works</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" data-tel="phone" href="tel:5550187750" data-field="phone">(555) 018-7750</a>
+        <a class="btn btn-primary" href="#quote" data-field="ctaPrimary">Book Service Slot</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-field="badgeText">ASE Master Techs • 3-Yr / 36k Warranty • Digital Inspections</div>
+          <h1 data-field="heroTitle">Dealer-Level Diagnostics Without Dealer Prices.</h1>
+          <p class="lead" data-field="heroSub">Digital photo inspections texted straight to your phone, OEM-grade parts, and a 3-year / 36,000-mile nationwide warranty on every repair.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quote" data-field="ctaPrimary">Book Service Slot</a>
+            <a class="btn btn-ghost-light" data-tel="phone" href="tel:5550187750" data-field="ctaSecondary">Call Service Desk</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="check-dot">✓</span><span>Photo &amp; Video Inspection Report</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>3-Yr / 36,000-Mile Warranty</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>Same-Day Brake &amp; Oil Service</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>Free Local Shuttle / Loaners</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick Estimate Form">
+          <div class="hero-card-stats">
+            <div><div class="stat-num" data-field="rating">4.9★</div><div class="stat-lbl"><span data-field="reviewCount">520+</span> Reviews</div></div>
+            <div><div class="stat-num" data-field="yearsExp">20+ Years</div><div class="stat-lbl">Local Experience</div></div>
+            <div><div class="stat-num">100%</div><div class="stat-lbl">Upfront Pricing</div></div>
+          </div>
+          <h3>Request a Fast Quote</h3>
+          <p>Leave your details and our local team will respond within 15 minutes during business hours.</p>
+          <form class="quick-form js-lead-form">
+            <input class="input" type="text" name="name" placeholder="Your Name" required />
+            <input class="input" type="tel" name="phone" placeholder="Phone Number" required />
+            <select name="service" required>
+              <option value="">Select Service Needed…</option>
+              <option value="Check Engine / Diagnostics">Check Engine / Diagnostics</option>
+              <option value="Brakes &amp; Rotors">Brakes &amp; Rotors</option>
+              <option value="Oil Change &amp; Maintenance">Oil Change &amp; Maintenance</option>
+              <option value="AC / Heating Repair">AC / Heating Repair</option>
+              <option value="Suspension &amp; Alignment">Suspension &amp; Alignment</option>
+              <option value="Detailing / Ceramic Coating">Detailing / Ceramic Coating</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width:100%" data-field="ctaPrimary">Book Service Slot</button>
+            <div class="toast" role="status">Thanks! Your request is ready — connect Formspree/Web3Forms or your email endpoint to receive live leads.</div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Our Services</div>
+          <h2>Clear Options, Transparent Pricing</h2>
+          <p>Every job includes a written estimate upfront, clean workmanship, and a straightforward local guarantee.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Pinpoint Accuracy</span>
+                <span class="price-tag">$95 Flat</span>
+              </div>
+              <h3>Check-Engine &amp; Electrical Diagnostics</h3>
+              <p>Factory-level OBD2 oscilloscope diagnostics for domestic, Asian, European, and hybrid vehicles.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Same-Day</span>
+                <span class="price-tag">From $219</span>
+              </div>
+              <h3>Brake Pads, Rotors &amp; Fluid</h3>
+              <p>OEM-spec ceramic pads, precision rotor replacement, caliper lubrication, and full brake flush.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">45-Min Express</span>
+                <span class="price-tag">$79</span>
+              </div>
+              <h3>Full Synthetic Oil &amp; 40-Pt Check</h3>
+              <p>Manufacturer-spec full synthetic oil, OEM filter, tire rotation, and digital undercarriage inspection.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Heat Ready</span>
+                <span class="price-tag">From $139</span>
+              </div>
+              <h3>AC Recharge &amp; Cooling System</h3>
+              <p>R-134a and R-1234yf recovery, UV leak testing, compressor service, and radiator flushes.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Laser Aligned</span>
+                <span class="price-tag">From $119</span>
+              </div>
+              <h3>Suspension, Steering &amp; Alignment</h3>
+              <p>Laser 4-wheel alignment, struts, control arms, and wheel bearings for smooth, quiet handling.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Detailing Studio</span>
+                <span class="price-tag">From $499</span>
+              </div>
+              <h3>Paint Correction &amp; Ceramic Coating</h3>
+              <p>Multi-stage machine polish and 5-year hydrophobic SiO2 ceramic protection in our dust-controlled bay.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">How It Works</div>
+          <h2>Simple 3-Step Experience</h2>
+          <p>No runaround, no hidden fees, and clear communication from your first message to completion.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h3>Drop Off or Wait Comfortably</h3>
+            <p>Book online in 60 seconds. Enjoy Wi-Fi lounge, espresso, or our complimentary local shuttle.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h3>Approve on Your Phone</h3>
+            <p>Receive clear photos of worn vs. healthy parts with prioritized pricing—zero surprise charges.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h3>Drive Away Protected</h3>
+            <p>Every repair is road-tested and covered by our 3-year / 36,000-mile warranty.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Local Reviews</div>
+          <h2>Trusted Across <span data-field="city">Phoenix &amp; Scottsdale</span></h2>
+          <p>Rated <strong data-field="rating">4.9</strong>/5 across <span data-field="reviewCount">520+</span> verified local customers.</p>
+        </div>
+        <div class="grid-3">
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“The dealership quoted $2,400. Precision sent me photos showing only the valve cover gasket was leaking and fixed it for $680.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Jordan P. · BMW &amp; Toyota Owner</footer>
+          </blockquote>
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“Love the texted inspection photos—green/yellow/red makes it super easy to see what can wait and what needs attention now.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Alicia M. · Commuter</footer>
+          </blockquote>
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“They maintain all 9 of our service vans. Fast turnaround keeps our crew on the road.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Derek W. · Fleet Manager</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">FAQ</div>
+          <h2>Common Questions</h2>
+          <p>Quick answers before you book.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Will servicing my car here void my factory warranty?</summary>
+            <p>No. Under federal law, using OEM-spec parts and documented service intervals keeps your factory warranty 100% intact.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you work on European and hybrid vehicles?</summary>
+            <p>Yes—our ASE Master technicians carry factory scan tools for BMW, Mercedes, Audi, VW, Lexus, Toyota Hybrid, and Tesla maintenance.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I get a quote before bringing my car in?</summary>
+            <p>Yes! Share your year, make, model, and symptoms in the form below for a fast estimate.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer after-hours key drop?</summary>
+            <p>Yes, our secure steel night-drop box is available 24/7 right by Bay 1.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="block">
+      <div class="container contact-grid">
+        <div>
+          <div class="sec-kicker">Contact Us</div>
+          <h2 style="margin:0 0 10px;font-size:32px;letter-spacing:-0.02em">Ready to Get Started?</h2>
+          <p style="margin:0;color:var(--muted)">Call our local desk directly or send your project details for a fast, no-obligation estimate.</p>
+          <div class="info-list">
+            <div class="info-row"><strong>Phone</strong><a data-tel="phone" href="tel:5550187750" data-field="phone">(555) 018-7750</a></div>
+            <div class="info-row"><strong>Email</strong><a data-mailto="email" href="mailto:service@precisionauto-demo.example" data-field="email">service@precisionauto-demo.example</a></div>
+            <div class="info-row"><strong>Service Area</strong><span data-field="city">Phoenix &amp; Scottsdale</span></div>
+            <div class="info-row"><strong>Hours</strong><span data-field="hours">Mon–Fri: 7:30 AM – 6:00 PM • Sat: 8:00 AM – 2:00 PM</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px">Send Project Details</h3>
+          <form class="quick-form js-lead-form">
+            <input class="input" type="text" name="name" placeholder="Full Name" required />
+            <input class="input" type="tel" name="phone" placeholder="Phone Number" required />
+            <input class="input" type="email" name="email" placeholder="Email Address" />
+            <select name="service" required>
+              <option value="">Choose Service…</option>
+              <option value="Check Engine / Diagnostics">Check Engine / Diagnostics</option>
+              <option value="Brakes &amp; Rotors">Brakes &amp; Rotors</option>
+              <option value="Oil Change &amp; Maintenance">Oil Change &amp; Maintenance</option>
+              <option value="AC / Heating Repair">AC / Heating Repair</option>
+              <option value="Suspension &amp; Alignment">Suspension &amp; Alignment</option>
+              <option value="Detailing / Ceramic Coating">Detailing / Ceramic Coating</option>
+            </select>
+            <textarea name="notes" rows="3" placeholder="Tell us a little about what you need (address/zip, timeline, details)…"></textarea>
+            <button type="submit" class="btn btn-primary" data-field="ctaPrimary">Book Service Slot</button>
+            <div class="toast" role="status">Quote request captured! Wire this form's action attribute to Formspree, Web3Forms, or your CRM webhook before going live.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="yr">2026</span> <strong data-field="businessName">Precision Auto Works</strong> · <span data-field="city">Phoenix &amp; Scottsdale</span></div>
+      <div><a data-tel="phone" href="tel:5550187750" data-field="phone">(555) 018-7750</a> · <a data-mailto="email" href="mailto:service@precisionauto-demo.example" data-field="email">service@precisionauto-demo.example</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Quick Contact">
+    <a class="m-call" data-tel="phone" href="tel:5550187750">Call Now</a>
+    <a class="m-quote" href="#quote">Free Quote</a>
+  </div>
+
+  <script>
+    (function () {
+      var yr = document.getElementById("yr");
+      if (yr) yr.textContent = String(new Date().getFullYear());
+      var cfgEl = document.getElementById("site-config");
+      if (cfgEl) {
+        try {
+          var cfg = JSON.parse(cfgEl.textContent || "{}");
+          document.querySelectorAll("[data-field]").forEach(function (el) {
+            var key = el.getAttribute("data-field");
+            if (key && cfg[key]) el.textContent = cfg[key];
+          });
+          if (cfg.phone) {
+            var tel = "tel:" + String(cfg.phone).replace(/[^+\d]/g, "");
+            document.querySelectorAll("[data-tel]").forEach(function (a) { a.setAttribute("href", tel); });
+          }
+          if (cfg.email) {
+            document.querySelectorAll("[data-mailto]").forEach(function (a) { a.setAttribute("href", "mailto:" + cfg.email); });
+          }
+          if (cfg.primaryColor) document.documentElement.style.setProperty("--primary", cfg.primaryColor);
+          if (cfg.accentColor) document.documentElement.style.setProperty("--accent", cfg.accentColor);
+        } catch (e) {}
+      }
+      document.querySelectorAll(".js-lead-form").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var toast = form.querySelector(".toast");
+          if (toast) toast.classList.add("show");
+          form.reset();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearthstone Interiors &amp; Remodeling | Design-Build Kitchens, Baths &amp; Whole-Home Renovations</title>
+  <meta name="description" content="From 3D architectural concepts to final millwork, our single design-build team delivers fixed-budget kitchen, bath, and full-home renovations on schedule." />
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c635e;
+      --primary: #2d5a47;
+      --primary-dark: #1e3f31;
+      --accent: #c28750;
+      --hero-bg: linear-gradient(135deg, #1b2a24 0%, #264236 65%, #375748 100%);
+      --hero-ink: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 72px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top utility bar */
+    .topbar {
+      background: #0b1120;
+      color: #e2e8f0;
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .topbar strong { color: #ffffff; }
+
+    /* Navbar */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      padding: 72px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.4vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      margin: 0 0 26px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 580px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .trust-item { display: flex; align-items: center; gap: 8px; }
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Hero stat card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.98);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+    }
+    .hero-card-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .hero-card h3 { margin: 0 0 6px; font-size: 18px; }
+    .hero-card p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .quick-form { display: grid; gap: 10px; }
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    /* Sections */
+    section.block { padding: 68px 0; }
+    section.block.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { max-width: 660px; margin-bottom: 36px; }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* Services grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--ink);
+    }
+    .price-tag { font-weight: 800; color: var(--primary); font-size: 15px; white-space: nowrap; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Process */
+    .step-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--primary);
+      opacity: 0.9;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    /* Testimonials */
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: 15px; margin-bottom: 10px; }
+    .quote { font-size: 15px; color: var(--ink); margin: 0 0 16px; }
+    .reviewer { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::after { content: "+"; font-size: 20px; color: var(--primary); font-weight: 700; }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Contact Band */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .info-list { display: grid; gap: 14px; margin-top: 20px; }
+    .info-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .info-row strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+
+    /* Footer */
+    footer {
+      background: #0b1120;
+      color: #cbd5e1;
+      padding: 36px 0;
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Sticky mobile bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: #0f172a;
+      padding: 10px 14px;
+      gap: 10px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .mobile-bar a { flex: 1; text-align: center; padding: 12px 10px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    .mobile-bar .m-call { background: var(--primary); color: #fff; }
+    .mobile-bar .m-quote { background: #ffffff; color: #0f172a; }
+
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .toast.show { display: block; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-grid, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 48px 0; }
+      section.block { padding: 48px 0; }
+    }
+    @media (max-width: 640px) {
+      .trust-row { grid-template-columns: 1fr; }
+      .mobile-bar { display: flex; }
+      .nav-actions .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Customizable Site Configuration (Edit JSON or run site_generator.py) -->
+  <script id="site-config" type="application/json">{
+  "niche": "Interior Design & Remodeling",
+  "businessName": "Hearthstone Interiors & Remodeling",
+  "shortName": "Hearthstone",
+  "tagline": "Design-Build Kitchens, Baths & Whole-Home Renovations",
+  "heroTitle": "Spaces Crafted for How You Actually Live.",
+  "heroSub": "From 3D architectural concepts to final millwork, our single design-build team delivers fixed-budget kitchen, bath, and full-home renovations on schedule.",
+  "city": "Seattle & Eastside",
+  "phone": "(555) 017-6210",
+  "email": "studio@hearthstone-demo.example",
+  "hours": "Mon–Fri: 9:00 AM – 6:00 PM • Sat by Appointment",
+  "yearsExp": "15+ Years",
+  "rating": "5.0",
+  "reviewCount": "185+",
+  "ctaPrimary": "Book Design Consult",
+  "ctaSecondary": "View Estimate Guide",
+  "badgeText": "Design-Build Studio • Fixed-Price Contracts • 3D Renderings",
+  "primaryColor": "#2d5a47",
+  "accentColor": "#c28750"
+}</script>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Serving <strong data-field="city">Seattle &amp; Eastside</strong> • <span data-field="hours">Mon–Fri: 9:00 AM – 6:00 PM • Sat by Appointment</span></span>
+      <span>Call Direct: <a data-tel="phone" href="tel:5550176210"><strong data-field="phone">(555) 017-6210</strong></a></span>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">H</span>
+        <span data-field="businessName">Hearthstone Interiors &amp; Remodeling</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" data-tel="phone" href="tel:5550176210" data-field="phone">(555) 017-6210</a>
+        <a class="btn btn-primary" href="#quote" data-field="ctaPrimary">Book Design Consult</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge" data-field="badgeText">Design-Build Studio • Fixed-Price Contracts • 3D Renderings</div>
+          <h1 data-field="heroTitle">Spaces Crafted for How You Actually Live.</h1>
+          <p class="lead" data-field="heroSub">From 3D architectural concepts to final millwork, our single design-build team delivers fixed-budget kitchen, bath, and full-home renovations on schedule.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quote" data-field="ctaPrimary">Book Design Consult</a>
+            <a class="btn btn-ghost-light" data-tel="phone" href="tel:5550176210" data-field="ctaSecondary">View Estimate Guide</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="check-dot">✓</span><span>3D Walkthrough Before Demo</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>Dedicated Project Manager</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>Fixed-Schedule Milestones</span></div>
+            <div class="trust-item"><span class="check-dot">✓</span><span>Dust-Barrier Clean Job Sites</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick Estimate Form">
+          <div class="hero-card-stats">
+            <div><div class="stat-num" data-field="rating">5.0★</div><div class="stat-lbl"><span data-field="reviewCount">185+</span> Reviews</div></div>
+            <div><div class="stat-num" data-field="yearsExp">15+ Years</div><div class="stat-lbl">Local Experience</div></div>
+            <div><div class="stat-num">100%</div><div class="stat-lbl">Upfront Pricing</div></div>
+          </div>
+          <h3>Request a Fast Quote</h3>
+          <p>Leave your details and our local team will respond within 15 minutes during business hours.</p>
+          <form class="quick-form js-lead-form">
+            <input class="input" type="text" name="name" placeholder="Your Name" required />
+            <input class="input" type="tel" name="phone" placeholder="Phone Number" required />
+            <select name="service" required>
+              <option value="">Select Service Needed…</option>
+              <option value="Kitchen Remodel">Kitchen Remodel</option>
+              <option value="Bathroom Renovation">Bathroom Renovation</option>
+              <option value="Whole-Home Remodel">Whole-Home Remodel</option>
+              <option value="Basement / ADU Conversion">Basement / ADU Conversion</option>
+              <option value="3D Design Package Only">3D Design Package Only</option>
+              <option value="Commercial Interior">Commercial Interior</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width:100%" data-field="ctaPrimary">Book Design Consult</button>
+            <div class="toast" role="status">Thanks! Your request is ready — connect Formspree/Web3Forms or your email endpoint to receive live leads.</div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Our Services</div>
+          <h2>Clear Options, Transparent Pricing</h2>
+          <p>Every job includes a written estimate upfront, clean workmanship, and a straightforward local guarantee.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Signature</span>
+                <span class="price-tag">From $28k</span>
+              </div>
+              <h3>Custom Kitchen Remodeling</h3>
+              <p>Layout re-engineering, custom cabinetry, quartz/stone fabrication, lighting design, and appliance integration.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">4-Week Avg</span>
+                <span class="price-tag">From $16k</span>
+              </div>
+              <h3>Spa Bathroom Renovations</h3>
+              <p>Curbless walk-in showers, heated floors, floating vanities, waterproof Schluter systems, and custom tile.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Turnkey</span>
+                <span class="price-tag">Custom Quote</span>
+              </div>
+              <h3>Whole-Home Interior Refresh</h3>
+              <p>Open-concept structural beams, white oak flooring, built-in millwork, and cohesive lighting plans.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Permits Handled</span>
+                <span class="price-tag">From $45k</span>
+              </div>
+              <h3>ADU &amp; Basement Conversions</h3>
+              <p>Permitted guest suites, home offices, and income-producing living spaces designed from scratch.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Standalone Option</span>
+                <span class="price-tag">$1,800 Flat</span>
+              </div>
+              <h3>3D Interior Design Package</h3>
+              <p>Photorealistic renders, material sample box, elevation drawings, and contractor-ready specs.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="pill">Commercial</span>
+                <span class="price-tag">Custom Quote</span>
+              </div>
+              <h3>Commercial &amp; Boutique Fit-Outs</h3>
+              <p>Elevated cafes, studios, and clinic interiors engineered for customer flow and durability.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">How It Works</div>
+          <h2>Simple 3-Step Experience</h2>
+          <p>No runaround, no hidden fees, and clear communication from your first message to completion.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h3>In-Home Discovery</h3>
+            <p>We measure your space, review inspiration, and establish a realistic investment range.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h3>3D Design &amp; Material Lock</h3>
+            <p>Approve photorealistic 3D views, cabinet finishes, and a fixed-price contract before permits are pulled.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h3>White-Glove Build</h3>
+            <p>Weekly photo updates, protected hallways, licensed trades, and a detailed final walkthrough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="block">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Local Reviews</div>
+          <h2>Trusted Across <span data-field="city">Seattle &amp; Eastside</span></h2>
+          <p>Rated <strong data-field="rating">5.0</strong>/5 across <span data-field="reviewCount">185+</span> verified local customers.</p>
+        </div>
+        <div class="grid-3">
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“Finished 3 days ahead of schedule and zero surprise change orders. The 3D renders matched our finished kitchen down to the brass pulls.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Claire &amp; Nathan W. · Kitchen + Dining Remodel</footer>
+          </blockquote>
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“Having designer and builder under one roof saved us months of finger-pointing. Best home investment we've made.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Dr. Kenji S. · Primary Suite Renovation</footer>
+          </blockquote>
+          <blockquote class="card" style="margin:0">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="quote">“Immaculate tile lines and thoughtful storage everywhere. They treated our home like their own.”</p>
+            </div>
+            <footer class="reviewer" style="background:none;color:var(--muted);padding:0">Michelle L. · Full Condo Redesign</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="block alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">FAQ</div>
+          <h2>Common Questions</h2>
+          <p>Quick answers before you book.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do you handle city permits and structural engineering?</summary>
+            <p>Yes—our team manages architectural drawings, structural stamps, and all city inspections end-to-end.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do you prevent budget overruns?</summary>
+            <p>We finalize 100% of material selections and engineering during design so your build contract is fixed before demo day.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can we live in our home during a remodel?</summary>
+            <p>For single-room kitchen or bath projects, yes. We install zip-wall dust barriers and negative-air scrubbers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is your typical lead time?</summary>
+            <p>Design starts within 2 weeks; construction scheduling typically begins 4–6 weeks after permits and cabinetry are ordered.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="block">
+      <div class="container contact-grid">
+        <div>
+          <div class="sec-kicker">Contact Us</div>
+          <h2 style="margin:0 0 10px;font-size:32px;letter-spacing:-0.02em">Ready to Get Started?</h2>
+          <p style="margin:0;color:var(--muted)">Call our local desk directly or send your project details for a fast, no-obligation estimate.</p>
+          <div class="info-list">
+            <div class="info-row"><strong>Phone</strong><a data-tel="phone" href="tel:5550176210" data-field="phone">(555) 017-6210</a></div>
+            <div class="info-row"><strong>Email</strong><a data-mailto="email" href="mailto:studio@hearthstone-demo.example" data-field="email">studio@hearthstone-demo.example</a></div>
+            <div class="info-row"><strong>Service Area</strong><span data-field="city">Seattle &amp; Eastside</span></div>
+            <div class="info-row"><strong>Hours</strong><span data-field="hours">Mon–Fri: 9:00 AM – 6:00 PM • Sat by Appointment</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px">Send Project Details</h3>
+          <form class="quick-form js-lead-form">
+            <input class="input" type="text" name="name" placeholder="Full Name" required />
+            <input class="input" type="tel" name="phone" placeholder="Phone Number" required />
+            <input class="input" type="email" name="email" placeholder="Email Address" />
+            <select name="service" required>
+              <option value="">Choose Service…</option>
+              <option value="Kitchen Remodel">Kitchen Remodel</option>
+              <option value="Bathroom Renovation">Bathroom Renovation</option>
+              <option value="Whole-Home Remodel">Whole-Home Remodel</option>
+              <option value="Basement / ADU Conversion">Basement / ADU Conversion</option>
+              <option value="3D Design Package Only">3D Design Package Only</option>
+              <option value="Commercial Interior">Commercial Interior</option>
+            </select>
+            <textarea name="notes" rows="3" placeholder="Tell us a little about what you need (address/zip, timeline, details)…"></textarea>
+            <button type="submit" class="btn btn-primary" data-field="ctaPrimary">Book Design Consult</button>
+            <div class="toast" role="status">Quote request captured! Wire this form's action attribute to Formspree, Web3Forms, or your CRM webhook before going live.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="yr">2026</span> <strong data-field="businessName">Hearthstone Interiors &amp; Remodeling</strong> · <span data-field="city">Seattle &amp; Eastside</span></div>
+      <div><a data-tel="phone" href="tel:5550176210" data-field="phone">(555) 017-6210</a> · <a data-mailto="email" href="mailto:studio@hearthstone-demo.example" data-field="email">studio@hearthstone-demo.example</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Quick Contact">
+    <a class="m-call" data-tel="phone" href="tel:5550176210">Call Now</a>
+    <a class="m-quote" href="#quote">Free Quote</a>
+  </div>
+
+  <script>
+    (function () {
+      var yr = document.getElementById("yr");
+      if (yr) yr.textContent = String(new Date().getFullYear());
+      var cfgEl = document.getElementById("site-config");
+      if (cfgEl) {
+        try {
+          var cfg = JSON.parse(cfgEl.textContent || "{}");
+          document.querySelectorAll("[data-field]").forEach(function (el) {
+            var key = el.getAttribute("data-field");
+            if (key && cfg[key]) el.textContent = cfg[key];
+          });
+          if (cfg.phone) {
+            var tel = "tel:" + String(cfg.phone).replace(/[^+\d]/g, "");
+            document.querySelectorAll("[data-tel]").forEach(function (a) { a.setAttribute("href", tel); });
+          }
+          if (cfg.email) {
+            document.querySelectorAll("[data-mailto]").forEach(function (a) { a.setAttribute("href", "mailto:" + cfg.email); });
+          }
+          if (cfg.primaryColor) document.documentElement.style.setProperty("--primary", cfg.primaryColor);
+          if (cfg.accentColor) document.documentElement.style.setProperty("--accent", cfg.accentColor);
+        } catch (e) {}
+      }
+      document.querySelectorAll(".js-lead-form").forEach(function (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var toast = form.querySelector(".toast");
+          if (toast) toast.classList.add("show");
+          form.reset();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
