@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloTech Local-Business Web Agency Starter &amp; Pro Kit (EN + 繁體中文)</title>
+  <meta name="description" content="Launch a $0-hosting local-business web agency in one afternoon. 10 standalone HTML templates, 1-click deploy scripts, bilingual contracts, and Python automation tools." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --card: #111c33;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --primary: #38bdf8;
+      --primary-strong: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      color: #070b14;
+      font-weight: 900;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: #ffffff; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #070b14; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #06101f;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+    }
+    .btn-emerald:hover { filter: brightness(1.08); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: #f8fafc;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero {
+      padding: 76px 0 64px;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% -10%, rgba(56, 189, 248, 0.18), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 85% 20%, rgba(16, 185, 129, 0.12), transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-wrap { max-width: 860px; margin: 0 auto; text-align: center; }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.8vw, 54px);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.sub {
+      margin: 0 auto 28px;
+      max-width: 680px;
+      font-size: 17.5px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 38px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .metric {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px;
+    }
+    .metric .num { font-size: 22px; font-weight: 900; color: #ffffff; line-height: 1.15; }
+    .metric .lbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    section.sec { padding: 72px 0; }
+    section.sec.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { max-width: 700px; margin: 0 auto 38px; text-align: center; }
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.18; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .demo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #06101f; border-color: var(--primary); }
+    .vp-controls { display: flex; align-items: center; gap: 8px; }
+    .vp-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vp-btn.active { border-color: var(--emerald); color: #34d399; }
+    .browser-frame {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .browser-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #131d33;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+    .iframe-stage {
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      transition: padding 0.2s ease;
+    }
+    .iframe-stage.mobile-mode { padding: 18px 0; }
+    iframe#demoFrame {
+      width: 100%;
+      height: 540px;
+      border: none;
+      background: #ffffff;
+      transition: width 0.2s ease, border-radius 0.2s ease;
+    }
+    .iframe-stage.mobile-mode iframe#demoFrame {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 22px;
+      box-shadow: 0 0 0 8px #1e293b;
+    }
+    .pro-niches-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pro-niches-note strong { color: #34d399; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, #111c33 45%);
+      box-shadow: 0 20px 50px rgba(16, 185, 129, 0.14);
+    }
+    .pop-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald);
+      color: #04130d;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tier-name { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
+    .tier-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; min-height: 42px; }
+    .price-amt { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+    .price-nt { font-size: 14px; color: #7dd3fc; font-weight: 700; margin-top: 6px; margin-bottom: 18px; }
+    .feat-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; font-size: 14px; color: #e2e8f0; }
+    .feat-list li { display: flex; gap: 9px; align-items: flex-start; }
+    .feat-list li::before { content: "✓"; color: var(--emerald); font-weight: 900; flex-shrink: 0; }
+
+    .roi-banner {
+      margin-top: 28px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 14px;
+      padding: 18px 22px;
+      text-align: center;
+      font-size: 15px;
+      color: #e0f2fe;
+    }
+
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    details.faq {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq summary::after { content: "+"; color: var(--primary); font-size: 20px; font-weight: 800; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin: 12px 0 0; color: var(--muted); font-size: 14.5px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    footer a { color: #cbd5e1; }
+    footer a:hover { color: var(--primary); }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 20px; }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070b14;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .pay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #070b14;
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pay-tab.active { border-color: var(--emerald); background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .pay-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+    .pay-box strong { color: #ffffff; }
+    .modal-actions { display: grid; gap: 10px; }
+    .copy-msg { display: none; font-size: 12.5px; color: #34d399; text-align: center; font-weight: 700; }
+    .copy-msg.show { display: block; }
+
+    @media (max-width: 920px) {
+      .grid-3, .pricing-grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 48px 0 42px; }
+      section.sec { padding: 48px 0; }
+      .nav-right .btn-primary { display: none; }
+      iframe#demoFrame { height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">V</span>
+        <span>VeloTech <span style="color:var(--primary)">Toolkit</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#demos" data-i18n="nav_demos">Live Demos</a>
+        <a href="#inside" data-i18n="nav_inside">What's Inside</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">繁體中文</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="openOrderModal('pro')" data-i18n="nav_cta">Get Instant Access</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="pill-badge" data-i18n="hero_badge">Bilingual EN + 繁體中文 · Zero Monthly Hosting · Ready to Resell</div>
+        <h1 data-i18n="hero_title">Launch a <span class="hl">$0-Hosting Web Agency</span> for Local Businesses in One Afternoon.</h1>
+        <p class="sub" data-i18n="hero_sub">Skip WordPress bloat and subscription builders. Get 10 standalone HTML/CSS/JS local-business templates, 1-click GitHub &amp; Cloudflare deploy scripts, bilingual contracts, and Python batch-generation &amp; visual QA tools.</p>
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-emerald" data-i18n="hero_cta_1">See Pricing ($49 – $399)</a>
+          <a href="#demos" class="btn btn-outline" data-i18n="hero_cta_2">Try Interactive Demos ↓</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="num">10</div><div class="lbl" data-i18n="m1">High-Converting Niches</div></div>
+          <div class="metric"><div class="num">$0/mo</div><div class="lbl" data-i18n="m2">Static Hosting Cost</div></div>
+          <div class="metric"><div class="num">1 File</div><div class="lbl" data-i18n="m3">Zero-Dependency HTML</div></div>
+          <div class="metric"><div class="num">EN + 繁中</div><div class="lbl" data-i18n="m4">Contracts &amp; Outreach</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="demo_kicker">Interactive Preview Studio</div>
+          <h2 data-i18n="demo_title">Test the Real Templates Live</h2>
+          <p data-i18n="demo_sub">Every template is a single self-contained HTML file with click-to-call mobile bars, quote forms, FAQ accordions, and instant JSON customization.</p>
+        </div>
+
+        <div class="demo-bar">
+          <div class="demo-tabs" role="tablist">
+            <button type="button" class="tab-btn active" onclick="loadDemo('demos/01-hvac-plumbing.html', this)" data-i18n="d1">HVAC &amp; Plumbing</button>
+            <button type="button" class="tab-btn" onclick="loadDemo('demos/02-roofing-construction.html', this)" data-i18n="d2">Roofing</button>
+            <button type="button" class="tab-btn" onclick="loadDemo('demos/03-interior-remodeling.html', this)" data-i18n="d3">Interior Design</button>
+            <button type="button" class="tab-btn" onclick="loadDemo('demos/04-restaurant-cafe.html', this)" data-i18n="d4">Restaurant &amp; Cafe</button>
+            <button type="button" class="tab-btn" onclick="loadDemo('demos/05-auto-repair.html', this)" data-i18n="d5">Auto Repair</button>
+          </div>
+          <div class="vp-controls">
+            <button type="button" class="vp-btn active" id="vpDesktop" onclick="setViewport('desktop')">Desktop</button>
+            <button type="button" class="vp-btn" id="vpMobile" onclick="setViewport('mobile')">Mobile 390px</button>
+            <a id="openFull" href="demos/01-hvac-plumbing.html" target="_blank" class="vp-btn">Open ↗</a>
+          </div>
+        </div>
+
+        <div class="browser-frame">
+          <div class="browser-chrome">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div id="demoUrlLabel">demos/01-hvac-plumbing.html</div>
+            <div style="color:#34d399;font-weight:700">100% Standalone HTML</div>
+          </div>
+          <div class="iframe-stage" id="iframeStage">
+            <iframe id="demoFrame" src="demos/01-hvac-plumbing.html" title="Live Template Preview"></iframe>
+          </div>
+        </div>
+
+        <p class="pro-niches-note" data-i18n="pro_note"><strong>Agency Pro includes 5 additional templates:</strong> Dental &amp; Medical Clinic, Landscaping &amp; Tree Service, Electrical &amp; EV Solar, Home &amp; Commercial Cleaning, and Fitness &amp; Personal Training.</p>
+      </div>
+    </section>
+
+    <section id="inside" class="sec alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="inside_kicker">Everything In The Box</div>
+          <h2 data-i18n="inside_title">Built for Fast Delivery &amp; Clean Margins</h2>
+          <p data-i18n="inside_sub">No bloated frameworks, no paid plugins, no recurring SaaS lock-in. Unzip, customize, deploy, and invoice.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">01</div>
+            <h3 data-i18n="f1_t">Standalone HTML/CSS/JS Templates</h3>
+            <p data-i18n="f1_d">5 niches in Starter, 10 in Pro. Each template has embedded JSON config, mobile-first click-to-call bar, services, reviews, FAQ, and lead form.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">02</div>
+            <h3 data-i18n="f2_t">1-Click $0 Deploy Scripts</h3>
+            <p data-i18n="f2_d">Ready-to-run bash scripts for GitHub Pages and Cloudflare Pages plus a zero-CLI Netlify Drop guide so every preview goes live in under 60 seconds.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">03</div>
+            <h3 data-i18n="f3_t">Bilingual Client Contracts</h3>
+            <p data-i18n="f3_d">Clean English &amp; 繁體中文 templates for both Full Buyout ($800–$1,200 / NT$16,800) and Monthly Care Retainers ($49+/mo / NT$1,500+/mo).</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">04</div>
+            <h3 data-i18n="f4_t">Bilingual Outreach Playbook</h3>
+            <p data-i18n="f4_d">Proven Preview-First cold email &amp; LINE/DM sequences in English and Traditional Chinese, plus follow-up cadences and compliance checklists.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">05</div>
+            <h3 data-i18n="f5_t">Python Batch Site Generator (Pro)</h3>
+            <p data-i18n="f5_d">Feed a CSV of local businesses into site_generator.py (zero pip installs) to generate dozens of customized client previews + a preview hub in seconds.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box">06</div>
+            <h3 data-i18n="f6_t">Automated Visual QA Script (Pro)</h3>
+            <p data-i18n="f6_d">qa_screenshot.py validates HTML/JSON and captures headless Chrome desktop (1440×900) and mobile (390×844) screenshots into an HTML QA report.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker" data-i18n="price_kicker">One-Time Payment · Zero Subscriptions</div>
+          <h2 data-i18n="price_title">Pick Your Launch Tier</h2>
+          <p data-i18n="price_sub">Pay once via Bank SinoPac (Taiwan transfer) or PayPal (USD). Receive your verified ZIP download immediately.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3 class="tier-name" data-i18n="t1_name">Starter Kit</h3>
+              <p class="tier-desc" data-i18n="t1_desc">Everything a freelancer needs to build and sell their first 5 local-business websites.</p>
+              <div class="price-amt">$49 <span style="font-size:15px;font-weight:600;color:var(--muted)">USD</span></div>
+              <div class="price-nt">NT$ 1,590</div>
+              <ul class="feat-list">
+                <li data-i18n="t1_f1">5 Standalone Niche Templates (HVAC, Roofing, Interior, Restaurant, Auto)</li>
+                <li data-i18n="t1_f2">1-Click GitHub Pages &amp; Cloudflare Pages deploy scripts</li>
+                <li data-i18n="t1_f3">Bilingual Buyout &amp; Monthly Retainer contract templates (EN + 繁中)</li>
+                <li data-i18n="t1_f4">Bilingual Preview-First Outreach Playbook</li>
+                <li data-i18n="t1_f5">Standard license (up to 5 client websites)</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" style="width:100%" onclick="openOrderModal('starter')" data-i18n="order_starter">Order Starter Kit</button>
+          </div>
+
+          <div class="price-card featured">
+            <div class="pop-tag" data-i18n="pop_tag">Best Value · Full Automation</div>
+            <div>
+              <h3 class="tier-name" data-i18n="t2_name">Agency Pro Kit</h3>
+              <p class="tier-desc" data-i18n="t2_desc">Scale to dozens of client previews with 10 templates, Python automation, and unlimited commercial resale rights.</p>
+              <div class="price-amt">$149 <span style="font-size:15px;font-weight:600;color:var(--muted)">USD</span></div>
+              <div class="price-nt">NT$ 4,800</div>
+              <ul class="feat-list">
+                <li data-i18n="t2_f1">Everything in Starter Kit + all 10 Niche Templates</li>
+                <li data-i18n="t2_f2">site_generator.py — batch-generate static client sites from CSV/JSON</li>
+                <li data-i18n="t2_f3">qa_screenshot.py — automated HTML QA + desktop/mobile screenshot reports</li>
+                <li data-i18n="t2_f4">Pricing, Objection-Handling &amp; 48h Delivery Closing Playbook</li>
+                <li data-i18n="t2_f5">Unlimited Commercial Client Resale License</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-emerald" style="width:100%" onclick="openOrderModal('pro')" data-i18n="order_pro">Order Agency Pro Kit</button>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <h3 class="tier-name" data-i18n="t3_name">Done-With-You Setup</h3>
+              <p class="tier-desc" data-i18n="t3_desc">Want to start pitching tomorrow? We configure your kit and build 3 custom demo sites for your target niche.</p>
+              <div class="price-amt">$399 <span style="font-size:15px;font-weight:600;color:var(--muted)">USD</span></div>
+              <div class="price-nt">NT$ 12,800</div>
+              <ul class="feat-list">
+                <li data-i18n="t3_f1">Full Agency Pro Kit (all 10 templates + Python tools + unlimited license)</li>
+                <li data-i18n="t3_f2">Custom agency branding applied across your preview hub</li>
+                <li data-i18n="t3_f3">3 ready-to-pitch live demo sites built for your chosen niche</li>
+                <li data-i18n="t3_f4">GitHub Pages or Cloudflare Pages deployment walkthrough</li>
+                <li data-i18n="t3_f5">7-day priority email / LINE setup support</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%" onclick="openOrderModal('dwy')" data-i18n="order_dwy">Reserve Done-With-You</button>
+          </div>
+        </div>
+
+        <div class="roi-banner" data-i18n="roi_text">
+          <strong>Simple Agency Math:</strong> Selling just <strong>1 local-business website</strong> at $990 USD (or NT$16,800) pays back the Agency Pro Kit <strong>3.5× to 6.6× over</strong> — with $0 recurring hosting bills.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">FAQ</div>
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary data-i18n="q1">How do I receive the files after ordering?</summary>
+            <p data-i18n="a1">Pick your tier in the Instant Order modal and send your order via Email or LINE. We reply with your Bank SinoPac transfer details or PayPal payment link and send the verified ZIP download immediately upon confirmation.</p>
+          </details>
+          <details class="faq">
+            <summary data-i18n="q2">Do I need paid hosting, WordPress, or coding frameworks?</summary>
+            <p data-i18n="a2">No! Every website template is a single self-contained HTML file with zero external dependencies. You can host unlimited client sites for $0/month on GitHub Pages, Cloudflare Pages, or Netlify.</p>
+          </details>
+          <details class="faq">
+            <summary data-i18n="q3">Can I legally resell the finished websites to paying clients?</summary>
+            <p data-i18n="a3">Yes. Starter includes up to 5 client websites, and Agency Pro includes an unlimited perpetual commercial license to customize, deploy, and transfer full ownership to paying clients.</p>
+          </details>
+          <details class="faq">
+            <summary data-i18n="q4">Do the Python scripts require complex setup or API keys?</summary>
+            <p data-i18n="a4">Zero pip installs and zero paid APIs. Both site_generator.py and qa_screenshot.py run on standard Python 3.9+ (and optional Chrome/Chromium for screenshots).</p>
+          </details>
+          <details class="faq">
+            <summary data-i18n="q5">What payment methods are accepted?</summary>
+            <p data-i18n="a5">Taiwan buyers can pay via Bank SinoPac (永豐銀行) domestic transfer in NTD; international buyers can pay via PayPal in USD.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 <strong>VeloTech 維洛科技</strong> · <a href="https://velocitytw.com" target="_blank">velocitytw.com</a></div>
+      <div>Email: <a href="mailto:velotechtw@gmail.com">velotechtw@gmail.com</a> · LINE: <strong>@939ulfjk</strong></div>
+    </div>
+  </footer>
+
+  <!-- Direct Instant-Order Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle" data-i18n="m_title">Instant Order &amp; Download</h3>
+        <button type="button" class="close-btn" onclick="closeOrderModal()" aria-label="Close">×</button>
+      </div>
+
+      <div class="field">
+        <label for="tierSelect" data-i18n="m_tier">Select Tier</label>
+        <select id="tierSelect" onchange="updateOrderSummary()">
+          <option value="starter">Starter Kit — $49 USD / NT$1,590</option>
+          <option value="pro" selected>Agency Pro Kit — $149 USD / NT$4,800</option>
+          <option value="dwy">Done-With-You Setup — $399 USD / NT$12,800</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label data-i18n="m_pay">Payment Method</label>
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" id="payTw" onclick="setPayMethod('sinopac')">永豐銀行 Bank SinoPac (NTD)</button>
+          <button type="button" class="pay-tab" id="payPaypal" onclick="setPayMethod('paypal')">PayPal (USD)</button>
+        </div>
+      </div>
+
+      <div class="pay-box" id="payInstructions"></div>
+
+      <div class="field">
+        <label for="buyerEmail" data-i18n="m_email">Your Email (for instant ZIP delivery)</label>
+        <input id="buyerEmail" type="email" placeholder="you@example.com" oninput="updateOrderSummary()" />
+      </div>
+
+      <div class="field">
+        <label for="buyerNotes" data-i18n="m_notes">Optional: Target Niche or Questions</label>
+        <textarea id="buyerNotes" rows="2" placeholder="e.g., Local HVAC &amp; roofing agencies in Taiwan/US" oninput="updateOrderSummary()"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <a id="mailtoBtn" href="mailto:velotechtw@gmail.com" class="btn btn-emerald" style="width:100%" data-i18n="m_send_email">Confirm Order via Email (velotechtw@gmail.com)</a>
+        <button type="button" class="btn btn-outline" style="width:100%" onclick="copyLineOrder()" data-i18n="m_copy_line">Copy Order Summary for LINE (@939ulfjk)</button>
+        <div class="copy-msg" id="copyMsg">Copied! Paste into LINE @939ulfjk for instant confirmation.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var I18N = {
+      en: {
+        nav_demos: "Live Demos", nav_inside: "What's Inside", nav_pricing: "Pricing", nav_faq: "FAQ", nav_cta: "Get Instant Access",
+        hero_badge: "Bilingual EN + 繁體中文 · Zero Monthly Hosting · Ready to Resell",
+        hero_title: 'Launch a <span class="hl">$0-Hosting Web Agency</span> for Local Businesses in One Afternoon.',
+        hero_sub: "Skip WordPress bloat and subscription builders. Get 10 standalone HTML/CSS/JS local-business templates, 1-click GitHub & Cloudflare deploy scripts, bilingual contracts, and Python batch-generation & visual QA tools.",
+        hero_cta_1: "See Pricing ($49 – $399)", hero_cta_2: "Try Interactive Demos ↓",
+        m1: "High-Converting Niches", m2: "Static Hosting Cost", m3: "Zero-Dependency HTML", m4: "Contracts & Outreach",
+        demo_kicker: "Interactive Preview Studio", demo_title: "Test the Real Templates Live",
+        demo_sub: "Every template is a single self-contained HTML file with click-to-call mobile bars, quote forms, FAQ accordions, and instant JSON customization.",
+        d1: "HVAC & Plumbing", d2: "Roofing", d3: "Interior Design", d4: "Restaurant & Cafe", d5: "Auto Repair",
+        pro_note: "<strong>Agency Pro includes 5 additional templates:</strong> Dental & Medical Clinic, Landscaping & Tree Service, Electrical & EV Solar, Home & Commercial Cleaning, and Fitness & Personal Training.",
+        inside_kicker: "Everything In The Box", inside_title: "Built for Fast Delivery & Clean Margins",
+        inside_sub: "No bloated frameworks, no paid plugins, no recurring SaaS lock-in. Unzip, customize, deploy, and invoice.",
+        f1_t: "Standalone HTML/CSS/JS Templates", f1_d: "5 niches in Starter, 10 in Pro. Each template has embedded JSON config, mobile-first click-to-call bar, services, reviews, FAQ, and lead form.",
+        f2_t: "1-Click $0 Deploy Scripts", f2_d: "Ready-to-run bash scripts for GitHub Pages and Cloudflare Pages plus a zero-CLI Netlify Drop guide so every preview goes live in under 60 seconds.",
+        f3_t: "Bilingual Client Contracts", f3_d: "Clean English & 繁體中文 templates for both Full Buyout ($800–$1,200 / NT$16,800) and Monthly Care Retainers ($49+/mo / NT$1,500+/mo).",
+        f4_t: "Bilingual Outreach Playbook", f4_d: "Proven Preview-First cold email & LINE/DM sequences in English and Traditional Chinese, plus follow-up cadences and compliance checklists.",
+        f5_t: "Python Batch Site Generator (Pro)", f5_d: "Feed a CSV of local businesses into site_generator.py (zero pip installs) to generate dozens of customized client previews + a preview hub in seconds.",
+        f6_t: "Automated Visual QA Script (Pro)", f6_d: "qa_screenshot.py validates HTML/JSON and captures headless Chrome desktop (1440×900) and mobile (390×844) screenshots into an HTML QA report.",
+        price_kicker: "One-Time Payment · Zero Subscriptions", price_title: "Pick Your Launch Tier",
+        price_sub: "Pay once via Bank SinoPac (Taiwan transfer) or PayPal (USD). Receive your verified ZIP download immediately.",
+        pop_tag: "Best Value · Full Automation",
+        t1_name: "Starter Kit", t1_desc: "Everything a freelancer needs to build and sell their first 5 local-business websites.",
+        t1_f1: "5 Standalone Niche Templates (HVAC, Roofing, Interior, Restaurant, Auto)", t1_f2: "1-Click GitHub Pages & Cloudflare Pages deploy scripts",
+        t1_f3: "Bilingual Buyout & Monthly Retainer contract templates (EN + 繁中)", t1_f4: "Bilingual Preview-First Outreach Playbook", t1_f5: "Standard license (up to 5 client websites)",
+        order_starter: "Order Starter Kit",
+        t2_name: "Agency Pro Kit", t2_desc: "Scale to dozens of client previews with 10 templates, Python automation, and unlimited commercial resale rights.",
+        t2_f1: "Everything in Starter Kit + all 10 Niche Templates", t2_f2: "site_generator.py — batch-generate static client sites from CSV/JSON",
+        t2_f3: "qa_screenshot.py — automated HTML QA + desktop/mobile screenshot reports", t2_f4: "Pricing, Objection-Handling & 48h Delivery Closing Playbook", t2_f5: "Unlimited Commercial Client Resale License",
+        order_pro: "Order Agency Pro Kit",
+        t3_name: "Done-With-You Setup", t3_desc: "Want to start pitching tomorrow? We configure your kit and build 3 custom demo sites for your target niche.",
+        t3_f1: "Full Agency Pro Kit (all 10 templates + Python tools + unlimited license)", t3_f2: "Custom agency branding applied across your preview hub",
+        t3_f3: "3 ready-to-pitch live demo sites built for your chosen niche", t3_f4: "GitHub Pages or Cloudflare Pages deployment walkthrough", t3_f5: "7-day priority email / LINE setup support",
+        order_dwy: "Reserve Done-With-You",
+        roi_text: "<strong>Simple Agency Math:</strong> Selling just <strong>1 local-business website</strong> at $990 USD (or NT$16,800) pays back the Agency Pro Kit <strong>3.5× to 6.6× over</strong> — with $0 recurring hosting bills.",
+        faq_title: "Frequently Asked Questions",
+        q1: "How do I receive the files after ordering?", a1: "Pick your tier in the Instant Order modal and send your order via Email or LINE. We reply with your Bank SinoPac transfer details or PayPal payment link and send the verified ZIP download immediately upon confirmation.",
+        q2: "Do I need paid hosting, WordPress, or coding frameworks?", a2: "No! Every website template is a single self-contained HTML file with zero external dependencies. You can host unlimited client sites for $0/month on GitHub Pages, Cloudflare Pages, or Netlify.",
+        q3: "Can I legally resell the finished websites to paying clients?", a3: "Yes. Starter includes up to 5 client websites, and Agency Pro includes an unlimited perpetual commercial license to customize, deploy, and transfer full ownership to paying clients.",
+        q4: "Do the Python scripts require complex setup or API keys?", a4: "Zero pip installs and zero paid APIs. Both site_generator.py and qa_screenshot.py run on standard Python 3.9+ (and optional Chrome/Chromium for screenshots).",
+        q5: "What payment methods are accepted?", a5: "Taiwan buyers can pay via Bank SinoPac (永豐銀行) domestic transfer in NTD; international buyers can pay via PayPal in USD.",
+        m_title: "Instant Order & Download", m_tier: "Select Tier", m_pay: "Payment Method",
+        m_email: "Your Email (for instant ZIP delivery)", m_notes: "Optional: Target Niche or Questions",
+        m_send_email: "Confirm Order via Email (velotechtw@gmail.com)", m_copy_line: "Copy Order Summary for LINE (@939ulfjk)"
+      },
+      zh: {
+        nav_demos: "線上即時預覽", nav_inside: "完整內容", nav_pricing: "方案價格", nav_faq: "常見問題", nav_cta: "立即取得工具包",
+        hero_badge: "中英雙語 EN + 繁體中文 · 0 元靜態託管 · 可直接商業接案",
+        hero_title: '一個下午啟動 <span class="hl">0 成本在地商家網站接案事業</span>',
+        hero_sub: "告別笨重的 WordPress 與高額月費建站平台。一次擁有 10 套獨立單檔 HTML 商家模板、一鍵 GitHub / Cloudflare 免費部署腳本、中英雙語合約與開發話術，以及 Python 批次產站與視覺 QA 自動化工具。",
+        hero_cta_1: "查看方案（NT$1,590 起）", hero_cta_2: "試玩線上互動模板 ↓",
+        m1: "高成交在地產業模板", m2: "主機託管月費", m3: "零依賴單檔 HTML", m4: "中英雙語合約＋腳本",
+        demo_kicker: "互動預覽工作室", demo_title: "直接操作真實模板成品",
+        demo_sub: "每套模板都是單一獨立 HTML 檔，內建手機版撥號列、詢價表單、FAQ 摺疊與 JSON 快速換字換色設定。",
+        d1: "冷氣水電 HVAC", d2: "屋頂工程 Roofing", d3: "室內設計裝潢", d4: "餐飲咖啡廳", d5: "汽車維修美容",
+        pro_note: "<strong>Agency Pro 專業版額外包含 5 套產業模板：</strong>牙醫診所、園藝景觀工程、水電太陽能／充電樁、居家商業清潔、健身房與私人教練。",
+        inside_kicker: "開箱即用", inside_title: "為快速交付與高毛利接案打造",
+        inside_sub: "不需要複雜前端框架、無付費外掛、無平台綁約。解壓縮、套用資料、一鍵上線、直接收款。",
+        f1_t: "獨立單檔 HTML/CSS/JS 模板", f1_d: "入門版 5 套、專業版 10 套。內建 JSON 設定區塊、手機優先底部撥號列、服務價目、評價與詢價表單。",
+        f2_t: "一鍵 0 元靜態部署腳本", f2_d: "內附 GitHub Pages 與 Cloudflare Pages 自動化腳本及免指令拖曳教學，60 秒內產出正式 HTTPS 預覽網址。",
+        f3_t: "中英雙語客戶合約範本", f3_d: "一次買斷協議（NT$16,800 / $800–$1,200）與月費託管維護合約（NT$1,500+/月），中英文完整對照。",
+        f4_t: "中英雙語陌生開發攻略", f4_d: "高轉換「先做預覽再提案」Email 與 LINE 開發話術、3 天／7 天追蹤節奏與合規檢核清單。",
+        f5_t: "Python 批次產站工具（Pro）", f5_d: "免 pip 安裝！匯入 CSV 商家名單，執行 site_generator.py 幾秒內一次產出數十個客製預覽站與總覽頁。",
+        f6_t: "自動化視覺截圖 QA（Pro）", f6_d: "qa_screenshot.py 自動檢查 HTML/JSON 並用無頭 Chrome 擷取桌機（1440×900）與手機（390×844）截圖報告。",
+        price_kicker: "一次買斷 · 零訂閱月費", price_title: "選擇適合你的啟動方案",
+        price_sub: "支援台灣 永豐銀行轉帳（台幣）或 PayPal（美金），確認款項後立即寄送完整驗證版 ZIP 下載連結。",
+        pop_tag: "最超值 · 全套自動化",
+        t1_name: "Starter 入門工具包", t1_desc: "適合剛起步的自由接案者，快速完成前 5 個在地商家付費網站。",
+        t1_f1: "5 套獨立產業模板（水電冷氣、工程、室內設計、餐飲、汽修）", t1_f2: "一鍵 GitHub Pages / Cloudflare Pages 免費部署腳本",
+        t1_f3: "中英雙語買斷＆月費託管合約範本", t1_f4: "中英雙語「先預覽後成交」陌生開發攻略", t1_f5: "標準商用授權（最多 5 個客戶網站）",
+        order_starter: "訂購 Starter 入門版",
+        t2_name: "Agency Pro 專業代理版", t2_desc: "10 套全產業模板＋Python 批次產站與視覺 QA＋無限客戶商業轉售授權。",
+        t2_f1: "包含 Starter 全部內容＋完整 10 套高成交產業模板", t2_f2: "site_generator.py — 匯入 CSV/JSON 批次自動產生客製網站",
+        t2_f3: "qa_screenshot.py — 自動化 HTML 檢核＋桌機／手機截圖 QA 報告", t2_f4: "定價策略、反對意見處理與 48 小時交付成交手冊", t2_f5: "無限客戶商業轉售與買斷交付授權",
+        order_pro: "訂購 Agency Pro 專業版",
+        t3_name: "Done-With-You 陪跑啟動版", t3_desc: "想明天就開始提案收款？我們直接幫你客製品牌並做好 3 個可提案示範站。",
+        t3_f1: "完整 Agency Pro 專業版（10 模板＋Python 自動化＋無限授權）", t3_f2: "專屬接案品牌視覺套用至你的作品展示頁",
+        t3_f3: "針對你指定的產業客製 3 個可直接提案的線上示範站", t3_f4: "GitHub Pages 或 Cloudflare Pages 部署設定協助", t3_f5: "7 天 Email / LINE 優先技術支援",
+        order_dwy: "預約 Done-With-You 方案",
+        roi_text: "<strong>超直白回本試算：</strong>只要成交 <strong>1 個在地商家網站</strong>（NT$16,800 或 $990 USD），就能賺回 Agency Pro 專業版成本的 <strong>3.5 倍至 6.6 倍</strong>，且後續主機費 0 元。",
+        faq_title: "常見問題 FAQ",
+        q1: "下單後如何取得完整檔案？", a1: "點擊方案開啟即時訂購視窗，透過 Email 或 LINE 送出訂單後，我們會立即回覆永豐銀行匯款資訊或 PayPal 連結，確認入帳後立刻寄出驗證版 ZIP 下載連結。",
+        q2: "需要額外花錢買主機、WordPress 或建站月費嗎？", a2: "完全不需要！每套模板都是零外部依賴的單一 HTML 檔案，可直接部署在 GitHub Pages、Cloudflare Pages 或 Netlify，永久 0 元託管。",
+        q3: "做好的網站可以合法賣給客戶嗎？", a3: "完全可以。Starter 授權最多 5 個客戶專案；Agency Pro 提供永久無限客戶商業轉售授權，可買斷交付原始碼或收月費維護。",
+        q4: "Python 自動化腳本需要複雜設定或付費 API 嗎？", a4: "零 pip 套件安裝、零付費 API。site_generator.py 與 qa_screenshot.py 皆採用 Python 3.9+ 內建標準函式庫（截圖功能搭配本機 Chrome/Chromium 即可）。",
+        q5: "支援哪些付款方式？", a5: "台灣買家支援 永豐銀行（Bank SinoPac）台幣轉帳；海外買家支援 PayPal 美金付款。",
+        m_title: "立即訂購與交付", m_tier: "選擇方案", m_pay: "付款方式",
+        m_email: "您的 Email（接收 ZIP 下載連結）", m_notes: "選填：目標接案產業或任何問題",
+        m_send_email: "透過 Email 送出訂單（velotechtw@gmail.com）", m_copy_line: "複製訂單資訊貼至 LINE（@939ulfjk）"
+      }
+    };
+
+    var TIERS = {
+      starter: { name: "Starter Kit", usd: "$49 USD", ntd: "NT$1,590" },
+      pro: { name: "Agency Pro Kit", usd: "$149 USD", ntd: "NT$4,800" },
+      dwy: { name: "Done-With-You Setup", usd: "$399 USD", ntd: "NT$12,800" }
+    };
+
+    var currentLang = "en";
+    var currentPay = "sinopac";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      var dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      updateOrderSummary();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.dataset.lang); });
+    });
+
+    function loadDemo(url, btn) {
+      document.getElementById("demoFrame").src = url;
+      document.getElementById("demoUrlLabel").textContent = url;
+      document.getElementById("openFull").href = url;
+      document.querySelectorAll(".tab-btn").forEach(function (t) { t.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+    }
+
+    function setViewport(mode) {
+      var stage = document.getElementById("iframeStage");
+      stage.classList.toggle("mobile-mode", mode === "mobile");
+      document.getElementById("vpDesktop").classList.toggle("active", mode === "desktop");
+      document.getElementById("vpMobile").classList.toggle("active", mode === "mobile");
+    }
+
+    function openOrderModal(tier) {
+      document.getElementById("tierSelect").value = tier || "pro";
+      document.getElementById("orderModal").classList.add("open");
+      document.getElementById("copyMsg").classList.remove("show");
+      updateOrderSummary();
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function setPayMethod(method) {
+      currentPay = method;
+      document.getElementById("payTw").classList.toggle("active", method === "sinopac");
+      document.getElementById("payPaypal").classList.toggle("active", method === "paypal");
+      updateOrderSummary();
+    }
+
+    function updateOrderSummary() {
+      var tierKey = document.getElementById("tierSelect").value;
+      var tier = TIERS[tierKey] || TIERS.pro;
+      var email = (document.getElementById("buyerEmail").value || "").trim();
+      var notes = (document.getElementById("buyerNotes").value || "").trim();
+      var box = document.getElementById("payInstructions");
+
+      if (currentPay === "sinopac") {
+        box.innerHTML = currentLang === "zh"
+          ? "<strong>永豐銀行（Bank SinoPac 807）台灣轉帳</strong><br>金額：<strong>" + tier.ntd + "</strong>（" + tier.name + "）<br>送出 Email 或 LINE 訂單後，我們將立即回覆永豐銀行匯款帳號，確認後即刻寄送 ZIP 下載連結。"
+          : "<strong>Bank SinoPac (807) Taiwan Domestic Transfer</strong><br>Amount: <strong>" + tier.ntd + "</strong> (" + tier.name + ")<br>Send your order via Email or LINE (@939ulfjk) to receive the Bank SinoPac account number and instant ZIP download link.";
+      } else {
+        box.innerHTML = currentLang === "zh"
+          ? "<strong>PayPal 國際美金付款</strong><br>金額：<strong>" + tier.usd + "</strong>（" + tier.name + "）<br>送出訂單後我們將立即寄送 PayPal 收款連結至您的信箱，付款完成即刻交付 ZIP 檔案。"
+          : "<strong>PayPal Direct Checkout (USD)</strong><br>Amount: <strong>" + tier.usd + "</strong> (" + tier.name + ")<br>Send your order via Email or LINE (@939ulfjk) to receive your direct PayPal invoice link and instant ZIP download upon payment.";
+      }
+
+      var payLabel = currentPay === "sinopac" ? "Bank SinoPac NTD (" + tier.ntd + ")" : "PayPal USD (" + tier.usd + ")";
+      var subject = "[VeloTech Toolkit Order] " + tier.name + " - " + payLabel;
+      var bodyLines = [
+        "Hi VeloTech Team,",
+        "",
+        "I'd like to order: " + tier.name,
+        "Payment Method: " + payLabel,
+        "Delivery Email: " + (email || "[enter your email]")
+      ];
+      if (notes) bodyLines.push("Notes / Niche: " + notes);
+      bodyLines.push("", "Please send payment details and the download link. Thanks!");
+
+      document.getElementById("mailtoBtn").href =
+        "mailto:velotechtw@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    }
+
+    function copyLineOrder() {
+      var tierKey = document.getElementById("tierSelect").value;
+      var tier = TIERS[tierKey] || TIERS.pro;
+      var email = (document.getElementById("buyerEmail").value || "").trim() || "(will share)";
+      var notes = (document.getElementById("buyerNotes").value || "").trim();
+      var payLabel = currentPay === "sinopac" ? "永豐銀行轉帳 " + tier.ntd : "PayPal " + tier.usd;
+      var text = "VeloTech Toolkit 訂購 | 方案: " + tier.name + " | 付款: " + payLabel + " | Email: " + email + (notes ? " | 備註: " + notes : "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {});
+      }
+      document.getElementById("copyMsg").classList.add("show");
+    }
+
+    document.getElementById("orderModal").addEventListener("click", function (e) {
+      if (e.target === this) closeOrderModal();
+    });
+    updateOrderSummary();
+  </script>
+</body>
+</html>
